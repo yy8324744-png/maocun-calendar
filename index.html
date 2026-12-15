@@ -161,7 +161,7 @@ body.t1 .dow,body.t7 .dow,body.t9 .dow,body.t11 .dow{border-bottom-color:rgba(25
  .foot{font-size:11px;letter-spacing:.18em;text-align:center}
 }
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#43301f"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="星拓手帳"></head>
 <body>
 <div class="wrap">
  <div class="top">
@@ -321,5 +321,5 @@ document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);rend
 document.getElementById('todayBtn').onclick=()=>{cur=new Date();cur.setDate(1);render();};
 load();
 </script>
-</body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script></body>
 </html>
