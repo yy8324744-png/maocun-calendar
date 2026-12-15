@@ -260,7 +260,7 @@ const THEMES=[
 {name:'咖啡館',deco:'✎ ❦ ✎',bg:'#3a2a1e',accent:'#c98a4d',deep:'#e8c491',bar:'rgba(220,190,150,.4)',sub:'咖啡館 × 手寫手帳',foot:'咖啡香裡 ・ 慢慢寫 ・ 靜好相伴',img:'1YX1xLPItR2tTUUI5LvjVqj-dN4Nc4hCd'},
 {name:'聖誕冬日',deco:'✦ ❄ ✦',bg:'#eef4ec',accent:'#b5342a',deep:'#2e6b3e',bar:'rgba(120,170,130,.4)',sub:'聖誕冬日 × 雪花市集',foot:'雪花紛飛 ・ 燈火溫暖 ・ 平安相伴',img:'16OxnuCZMIg0M070qb8eV_DHD-e15mA5f'}
 ];
-THEMES.forEach(t=>{const i=new Image();i.src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w900';});
+function preloadNear(m){[m-1,m,m+1].forEach(i=>{const t=THEMES[(i+12)%12];const im=new Image();im.src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w700';});}
 
 let EVENTS=[],editing=false,pass=localStorage.getItem('maocunPass')||'';
 const EN=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
@@ -270,7 +270,7 @@ const grid=document.getElementById('grid'),bar=document.getElementById('monthbar
 const pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 async function post(d){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});return r.json();}
-async function load(){try{const r=await fetch(API);const j=await r.json();EVENTS=j.events||[];}catch(e){EVENTS=[];}render();}
+async function load(){try{EVENTS=JSON.parse(localStorage.getItem('xingtuoEvents')||'[]');}catch(e){EVENTS=[];}render();try{const r=await fetch(API);const j=await r.json();EVENTS=j.events||[];localStorage.setItem('xingtuoEvents',JSON.stringify(EVENTS));render();}catch(e){}}
 
 function render(){
  const y=cur.getFullYear(),m=cur.getMonth(),t=THEMES[m];
@@ -279,8 +279,8 @@ function render(){
  document.body.style.setProperty('--accent',t.accent);
  document.body.style.setProperty('--deep',t.deep);
  document.body.style.setProperty('--bar',t.bar);
- document.getElementById('sideImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w900';
- document.getElementById('topImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w1000';
+ document.getElementById('sideImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w700';preloadNear(m);
+ document.getElementById('topImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w800';
  document.getElementById('subTitle').textContent=t.sub;
  document.getElementById('foot').textContent=t.foot;
  bar.textContent=t.deco+' '+EN[m]+' '+y+' — '+ZH[m]+'・'+t.name+' '+t.deco;
