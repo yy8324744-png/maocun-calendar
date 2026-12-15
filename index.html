@@ -177,7 +177,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .num{font-size:18px}
  .today .num{min-width:36px}
  .todaytag{font-size:10px;letter-spacing:.06em}
- .ev{font-size:11.5px;line-height:1.45}
+ .ev{font-size:11px;line-height:1.4;word-break:break-all}
  .add{font-size:13px;padding:6px}
  .notes h3{font-size:15.5px;letter-spacing:.06em}
  .notes p,.notes .empty,.notes .nrow{font-size:14.5px;line-height:1.75}
@@ -280,10 +280,10 @@ function render(){
  document.body.style.setProperty('--deep',t.deep);
  document.body.style.setProperty('--bar',t.bar);
  document.getElementById('sideImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w700';preloadNear(m);
- document.getElementById('topImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w800';
+ document.getElementById('topImg').src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w700';
  document.getElementById('subTitle').textContent=t.sub;
  document.getElementById('foot').textContent=t.foot;
- bar.textContent=t.deco+' '+EN[m]+' '+y+' — '+ZH[m]+'・'+t.name+' '+t.deco;
+ bar.textContent=window.innerWidth<520?(EN[m]+' '+y+' — '+ZH[m]):(t.deco+' '+EN[m]+' '+y+' — '+ZH[m]+'・'+t.name+' '+t.deco);
  big.textContent=ZH[m]+'・星拓手帳';
  document.title=ZH[m]+'・星拓手帳';
  const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
