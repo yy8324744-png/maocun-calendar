@@ -160,6 +160,45 @@ body.t1 .dow,body.t7 .dow,body.t9 .dow,body.t11 .dow{border-bottom-color:rgba(25
  .add{font-size:11.5px;padding:4px 6px;margin-top:5px}
  .foot{font-size:11px;letter-spacing:.18em;text-align:center}
 }
+
+/* 手機字體修正 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:520px){
+ body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+ .wrap{padding:16px 12px}
+ h1{font-size:27px;letter-spacing:.02em;line-height:1.3}
+ .sub{font-size:14.5px;letter-spacing:.05em;line-height:1.6}
+ .monthbar{font-size:15.5px;letter-spacing:.08em;padding:11px 6px}
+ .nav{gap:7px;margin:12px 0 6px}
+ .nav button{font-size:14px;padding:8px 15px;letter-spacing:.04em}
+ #passInput{font-size:16px;width:130px;padding:7px 12px}
+ .dow b{font-size:12.5px;letter-spacing:.04em}
+ .day{min-height:70px;padding:7px 3px}
+ .num{font-size:18px}
+ .today .num{min-width:36px}
+ .todaytag{font-size:10px;letter-spacing:.06em}
+ .ev{font-size:11.5px;line-height:1.45}
+ .add{font-size:13px;padding:6px}
+ .notes h3{font-size:15.5px;letter-spacing:.06em}
+ .notes p,.notes .empty,.notes .nrow{font-size:14.5px;line-height:1.75}
+ .foot{font-size:12.5px;letter-spacing:.1em}
+}
+
+/* 圓潤設計 */
+.topimg{border-radius:22px}
+.side{border-radius:24px;padding:16px}
+.side img{border-radius:18px}
+.notes{border-radius:18px;padding:16px 18px}
+.monthbar{border-radius:999px;clip-path:none}
+.nav button{border-radius:999px;box-shadow:0 2px 8px rgba(80,50,20,.10)}
+.grid{gap:6px}
+.dow{border-bottom:none;background:rgba(255,252,244,.45);border-radius:14px}
+.day{border:none;background:rgba(255,252,244,.55);border-radius:16px;box-shadow:0 2px 8px rgba(80,50,20,.06)}
+.day.out{background:rgba(255,252,244,.28);box-shadow:none}
+.ev{border-radius:999px}
+.add{border-radius:999px}
+#passInput{border-radius:999px}
+@media(max-width:520px){.grid{gap:4px}.day{border-radius:13px}.side{border-radius:20px}.monthbar{border-radius:999px}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#43301f"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="星拓手帳"></head>
 <body>
