@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>猴硐貓村手帳</title>
+<title>星拓手帳</title>
 <style>
 :root{color-scheme:only light}
 *{box-sizing:border-box}
@@ -166,7 +166,7 @@ body.t1 .dow,body.t7 .dow,body.t9 .dow,body.t11 .dow{border-bottom-color:rgba(25
 <div class="wrap">
  <div class="top">
   <div>
-   <h1 id="bigTitle">猴硐貓村手帳</h1>
+   <h1 id="bigTitle">星拓手帳</h1>
    <div class="sub" id="subTitle"></div>
   </div>
   <img class="topimg" id="topImg" alt="月份主題插圖">
@@ -179,7 +179,7 @@ body.t1 .dow,body.t7 .dow,body.t9 .dow,body.t11 .dow{border-bottom-color:rgba(25
     <div id="noteList"></div>
     <div class="tips">
      <h3 style="margin-top:18px">山城小提醒</h3>
-     <p>・搭火車到猴硐站，出站就是貓村<br>・遇見貓咪請輕聲慢步，不要餵食<br>・山城多雨，出門記得帶傘<br>・傍晚燈籠亮起，是貓村最美的時刻</p>
+     <p>・出門前看一眼天氣，帶把傘總沒錯<br>・行程排鬆一點，留時間給自己<br>・傍晚的光最美，記得抬頭看<br>・重要的日子，先寫進手帳裡</p>
     </div>
     <div class="quote">
      <h3 style="margin-top:18px">今日小語</h3>
@@ -210,16 +210,16 @@ const API='https://script.google.com/macros/s/AKfycbxLpUeq56dsjRXvnVCjju8jbFpASK
 const THEMES=[
 {name:'太空宇宙',deco:'★ ☾ ★',bg:'#0d1226',accent:'#4da3ff',deep:'#9fd0ff',bar:'rgba(80,140,255,.5)',sub:'太空宇宙 × 星際鐵道',foot:'星塵之間 ・ 靜靜航行 ・ 溫暖相伴',img:'1VSWhUmIKwiM1yBW1Y4k8yazesz4P4-Td'},
 {name:'復古報紙',deco:'❦',bg:'#efe6d0',accent:'#8a5a2a',deep:'#5d3c17',bar:'rgba(160,120,70,.4)',sub:'復古報紙 × 山城舊聞',foot:'舊報紙的味道 ・ 慢慢讀 ・ 靜靜相伴',img:'1tyAKnH6wQJP_6t6OhFbdeep71DO_b29w'},
-{name:'櫻花和風',deco:'✿ ❀ ✿',bg:'#fdf0f3',accent:'#e58aa5',deep:'#b85672',bar:'rgba(232,160,180,.42)',sub:'櫻花和風 × 貓咪賞花',foot:'櫻花輕落 ・ 春風徐徐 ・ 溫柔相伴',img:'1tqQQ21OxpAKkjU44-OJo1-KOtVNMrrh6'},
+{name:'櫻花和風',deco:'✿ ❀ ✿',bg:'#fdf0f3',accent:'#e58aa5',deep:'#b85672',bar:'rgba(232,160,180,.42)',sub:'櫻花和風 × 春日漫步',foot:'櫻花輕落 ・ 春風徐徐 ・ 溫柔相伴',img:'1tqQQ21OxpAKkjU44-OJo1-KOtVNMrrh6'},
 {name:'森林探險',deco:'♣ ♠ ♣',bg:'#e7f0dd',accent:'#5f9a4a',deep:'#3c6b2c',bar:'rgba(120,180,100,.42)',sub:'森林探險 × 綠意山城',foot:'走進森林 ・ 深呼吸 ・ 清新相伴',img:'1KEUoBhT1N7tb81ZEhbWPXRPjJtNlDe4N'},
-{name:'海洋波浪',deco:'≈ ∿ ≈',bg:'#e2f2f7',accent:'#2f8fc1',deep:'#1d5a8f',bar:'rgba(100,170,220,.42)',sub:'海洋波浪 × 海風與貓',foot:'聽海的聲音 ・ 浪花朵朵 ・ 涼爽相伴',img:'1jIMaWL_VXWn6Wp0yDGtoAEMr710z9Iyu'},
-{name:'梅雨紫陽',deco:'☂ ✿ ☂',bg:'#ece8f6',accent:'#8a7cc4',deep:'#5f519b',bar:'rgba(160,150,215,.42)',sub:'梅雨紫陽 × 雨中貓村',foot:'梅雨的山城 ・ 紫陽盛開 ・ 靜靜相伴',img:'1YDSd6dnAb5Pi9co3q9O7KLmkDNPlpyL8'},
-{name:'霓虹夜市',deco:'✦ ✧ ✦',bg:'#14091f',accent:'#ff2d96',deep:'#ff8ac2',bar:'rgba(255,45,150,.5)',sub:'霓虹夜市 × 不夜貓村',foot:'霓虹閃爍 ・ 夜市熱鬧 ・ 歡笑相伴',img:'1vnkM_ZwdInGft0bti3kyDNINw_BGqWLQ'},
-{name:'向日葵田',deco:'☀ ❀ ☀',bg:'#fdf6d8',accent:'#e3a008',deep:'#a87400',bar:'rgba(240,200,90,.45)',sub:'向日葵田 × 陽光貓村',foot:'向日葵開 ・ 陽光滿滿 ・ 元氣相伴',img:'1puWNncUCVlFIH7Uww8mgGTtgPA5G5aix'},
-{name:'秋月夜空',deco:'☾ ★ ☾',bg:'#1b2340',accent:'#d9b45c',deep:'#f0d488',bar:'rgba(220,185,100,.5)',sub:'秋月夜空 × 月下貓影',foot:'明月高懸 ・ 夜色溫柔 ・ 團圓相伴',img:'1itw9aQD78mo_Jopmb_f7k-stEzt1jVQE'},
+{name:'海洋波浪',deco:'≈ ∿ ≈',bg:'#e2f2f7',accent:'#2f8fc1',deep:'#1d5a8f',bar:'rgba(100,170,220,.42)',sub:'海洋波浪 × 海風輕拂',foot:'聽海的聲音 ・ 浪花朵朵 ・ 涼爽相伴',img:'1jIMaWL_VXWn6Wp0yDGtoAEMr710z9Iyu'},
+{name:'梅雨紫陽',deco:'☂ ✿ ☂',bg:'#ece8f6',accent:'#8a7cc4',deep:'#5f519b',bar:'rgba(160,150,215,.42)',sub:'梅雨紫陽 × 雨中小巷',foot:'梅雨的山城 ・ 紫陽盛開 ・ 靜靜相伴',img:'1YDSd6dnAb5Pi9co3q9O7KLmkDNPlpyL8'},
+{name:'霓虹夜市',deco:'✦ ✧ ✦',bg:'#14091f',accent:'#ff2d96',deep:'#ff8ac2',bar:'rgba(255,45,150,.5)',sub:'霓虹夜市 × 不夜之城',foot:'霓虹閃爍 ・ 夜市熱鬧 ・ 歡笑相伴',img:'1vnkM_ZwdInGft0bti3kyDNINw_BGqWLQ'},
+{name:'向日葵田',deco:'☀ ❀ ☀',bg:'#fdf6d8',accent:'#e3a008',deep:'#a87400',bar:'rgba(240,200,90,.45)',sub:'向日葵田 × 陽光滿滿',foot:'向日葵開 ・ 陽光滿滿 ・ 元氣相伴',img:'1puWNncUCVlFIH7Uww8mgGTtgPA5G5aix'},
+{name:'秋月夜空',deco:'☾ ★ ☾',bg:'#1b2340',accent:'#d9b45c',deep:'#f0d488',bar:'rgba(220,185,100,.5)',sub:'秋月夜空 × 月下漫步',foot:'明月高懸 ・ 夜色溫柔 ・ 團圓相伴',img:'1itw9aQD78mo_Jopmb_f7k-stEzt1jVQE'},
 {name:'楓葉秋日',deco:'❧ ✦ ❧',bg:'#f9ead9',accent:'#c65a2e',deep:'#96401c',bar:'rgba(220,140,90,.45)',sub:'楓葉秋日 × 山城染秋',foot:'楓紅滿山 ・ 秋意正濃 ・ 溫暖相伴',img:'174bfQ4jsoExGL7anZG4VBb7yHyTe9aYN'},
 {name:'咖啡館',deco:'✎ ❦ ✎',bg:'#3a2a1e',accent:'#c98a4d',deep:'#e8c491',bar:'rgba(220,190,150,.4)',sub:'咖啡館 × 手寫手帳',foot:'咖啡香裡 ・ 慢慢寫 ・ 靜好相伴',img:'1YX1xLPItR2tTUUI5LvjVqj-dN4Nc4hCd'},
-{name:'聖誕冬日',deco:'✦ ❄ ✦',bg:'#eef4ec',accent:'#b5342a',deep:'#2e6b3e',bar:'rgba(120,170,130,.4)',sub:'聖誕冬日 × 雪花貓村',foot:'雪花紛飛 ・ 燈火溫暖 ・ 平安相伴',img:'16OxnuCZMIg0M070qb8eV_DHD-e15mA5f'}
+{name:'聖誕冬日',deco:'✦ ❄ ✦',bg:'#eef4ec',accent:'#b5342a',deep:'#2e6b3e',bar:'rgba(120,170,130,.4)',sub:'聖誕冬日 × 雪花市集',foot:'雪花紛飛 ・ 燈火溫暖 ・ 平安相伴',img:'16OxnuCZMIg0M070qb8eV_DHD-e15mA5f'}
 ];
 THEMES.forEach(t=>{const i=new Image();i.src='https://drive.google.com/thumbnail?id='+t.img+'&sz=w900';});
 
@@ -245,8 +245,8 @@ function render(){
  document.getElementById('subTitle').textContent=t.sub;
  document.getElementById('foot').textContent=t.foot;
  bar.textContent=t.deco+' '+EN[m]+' '+y+' — '+ZH[m]+'・'+t.name+' '+t.deco;
- big.textContent=ZH[m]+'・猴硐貓村手帳';
- document.title=ZH[m]+'・猴硐貓村手帳';
+ big.textContent=ZH[m]+'・星拓手帳';
+ document.title=ZH[m]+'・星拓手帳';
  const first=new Date(y,m,1),start=new Date(y,m,1-first.getDay());
  const td=new Date(),tkey=td.getFullYear()+'-'+pad(td.getMonth()+1)+'-'+pad(td.getDate());
  const dow=[['SUN','星期日'],['MON','星期一'],['TUE','星期二'],['WED','星期三'],['THU','星期四'],['FRI','星期五'],['SAT','星期六']];
@@ -263,7 +263,7 @@ function render(){
  const monthEvs=EVENTS.filter(e=>e.date.startsWith(y+'-'+pad(m+1)));
  const nl=document.getElementById('noteList');
  nl.innerHTML=monthEvs.length?monthEvs.slice().sort((a,b)=>a.date<b.date?-1:1).map(e=>'<div class="nrow"><b>'+e.date.slice(5).replace('-','/')+'</b><span>'+esc(e.title)+'</span></div>').join(''):'<div class="empty">這個月還沒有行程。<br>點「編輯行程」，在格子裡打字就能加一筆。</div>';
- const quotes=['貓在屋簷下打盹，日子就慢了下來。','山城的雨，洗亮了每一盞燈籠。','火車進站的聲音，是猴硐的心跳。','橘貓走過鐵道，帶走一整天的疲憊。','在貓村，時間是給貓睡覺用的。','三花貓回頭看你，運氣就來了。','礦工的故事，藏在每一面石牆裡。'];
+ const quotes=['星光不負趕路人。','日子慢慢過，夢想慢慢拓。','抬頭是星空，低頭是日常。','每一頁手帳，都是一次出發。','把平凡的日子，過成星辰大海。','心中有光，腳下有路。','拓一片星空，裝進生活裡。'];
  document.getElementById('dailyQuote').textContent=quotes[new Date().getDate()%quotes.length];
  grid.querySelectorAll('.add').forEach(inp=>{inp.addEventListener('keydown',async ev=>{
    if(ev.key!=='Enter')return;const title=inp.value.trim();if(!title)return;inp.disabled=true;
